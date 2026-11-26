@@ -15,10 +15,47 @@
         .container {
             padding: 20px;
         }
-        img {
+        .profile {
             border-radius: 50%;
             width: 150px;
             height: 150px;
+        }
+        .gallery-section {
+            max-width: 960px;
+            margin: 40px auto 0;
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+        }
+        .gallery img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 12px;
+            cursor: zoom-in;
+            transition: transform 0.2s;
+        }
+        .gallery img:hover {
+            transform: scale(1.03);
+        }
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            align-items: center;
+            justify-content: center;
+            cursor: zoom-out;
+        }
+        .lightbox.open {
+            display: flex;
+        }
+        .lightbox img {
+            max-width: 92vw;
+            max-height: 92vh;
+            border-radius: 8px;
         }
         .info {
             margin-top: 20px;
@@ -38,7 +75,7 @@
 <body>
     <div class="container">
         <h1>Welcome to My Page</h1>
-        <img src="younghunjang.jpg" alt="My Photo">
+        <img class="profile" src="younghunjang.jpg" alt="My Photo">
         <div class="info">
             <p><strong>Office:</strong> New Engineering Bldg. 534</p>
             <p><strong>Email:</strong> <a href="mailto:disclose@korea.ac.kr">disclose@korea.ac.kr</a></p>
@@ -46,6 +83,34 @@
         <div class="github-link">
             <p><a href="https://github.com/gyh1238" target="_blank">View My GitHub Profile</a></p>
         </div>
+        <div class="gallery-section">
+            <h2>Photos</h2>
+            <div class="gallery">
+                <img src="photos/macaw.jpg" alt="With a macaw" loading="lazy">
+                <img src="photos/sun-conure.jpg" alt="Sun conure on my shoulder" loading="lazy">
+                <img src="photos/monkey.jpg" alt="With a monkey on a mountain trail" loading="lazy">
+                <img src="photos/samoyed.jpg" alt="With a Samoyed" loading="lazy">
+                <img src="photos/alpaca.jpg" alt="With an alpaca" loading="lazy">
+                <img src="photos/degus-basket.jpg" alt="Three degus in a basket" loading="lazy">
+                <img src="photos/degus-wheel.jpg" alt="Degus cuddling in a wheel" loading="lazy">
+                <img src="photos/budgie-hand.jpg" alt="Budgie on my hand" loading="lazy">
+                <img src="photos/budgie-head.jpg" alt="Budgie on my head" style="object-position: center top;" loading="lazy">
+            </div>
+        </div>
     </div>
+    <div class="lightbox" id="lightbox"><img id="lightbox-img" alt=""></div>
+    <script>
+        const box = document.getElementById('lightbox');
+        const boxImg = document.getElementById('lightbox-img');
+        document.querySelectorAll('.gallery img').forEach(img => {
+            img.addEventListener('click', () => {
+                boxImg.src = img.src;
+                boxImg.alt = img.alt;
+                box.classList.add('open');
+            });
+        });
+        box.addEventListener('click', () => box.classList.remove('open'));
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') box.classList.remove('open'); });
+    </script>
 </body>
 </html>
